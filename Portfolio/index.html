@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Ivan — Video Editor &amp; AI Video Creator</title>
+<meta name="description" content="Video editor specializing in UGC ads, Meta direct-response creatives, talking-head content, educational shorts and AI-generated video.">
+<meta property="og:title" content="Mark Ivan — Video Editor &amp; AI Video Creator">
+<meta property="og:description" content="Hook-first edits built for retention and conversions.">
+<meta name="theme-color" content="#08090a">
+
+<style>
+:root{
+  --bg:#08090a;
+  --bg-2:#0e1012;
+  --card:#121518;
+  --line:#1f2328;
+  --text:#f3f5f7;
+  --muted:#8b939c;
+  --accent:#00e58a;
+  --accent-soft:rgba(0,229,138,.12);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+img,video{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.container{width:90%;max-width:1200px;margin:auto}
+.section{padding:110px 0}
+.eyebrow{
+  color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;margin-bottom:14px;display:block;
+}
+.section-title{font-size:clamp(32px,4.5vw,50px);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+.section-sub{color:var(--muted);max-width:560px;margin-bottom:48px}
+.accent{color:var(--accent)}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:10px;border:1px solid var(--line);
+  font-weight:700;font-size:15px;cursor:pointer;transition:.25s;background:transparent;color:var(--text);
+}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#031a10}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(0,229,138,.25)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Nav */
+nav{
+  position:fixed;inset:0 0 auto 0;z-index:1000;
+  background:rgba(8,9,10,.78);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{color:var(--muted);font-size:14px;transition:.25s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  padding:9px 18px;border:1px solid var(--accent);color:var(--accent)!important;border-radius:8px;font-weight:700;
+}
+.nav-cta:hover{background:var(--accent);color:#031a10!important}
+.menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+/* Hero */
+.hero{
+  min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(0,229,138,.14),transparent 35%),
+    radial-gradient(circle at 10% 90%,rgba(0,229,138,.07),transparent 35%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:70px 70px;opacity:.18;
+  mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:40px;margin-bottom:26px;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(0,229,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(0,229,138,0)}100%{box-shadow:0 0 0 0 rgba(0,229,138,0)}}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.035em;margin-bottom:26px}
+.hero h1 span{color:var(--accent)}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:560px;margin-bottom:34px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.hero-meta{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.hero-meta div strong{display:block;font-size:15px}
+.hero-meta div span{font-size:13px;color:var(--muted)}
+
+.reel{
+  position:relative;aspect-ratio:9/14;max-height:560px;margin-left:auto;width:100%;max-width:340px;
+  border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card);cursor:pointer;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,229,138,.08);
+  transition:.4s;
+}
+.reel:hover{transform:translateY(-6px);border-color:var(--accent)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel-label{
+  position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;
+}
+.reel-label small{color:var(--accent);font-weight:700}
+
+/* Marquee tools */
+.tools{border-block:1px solid var(--line);background:var(--bg-2);padding:26px 0;overflow:hidden}
+.tools-track{display:flex;gap:56px;width:max-content;animation:scroll 35s linear infinite}
+.tools-track span{color:var(--muted);font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+.tools-track span::before{content:"◆";color:var(--accent);margin-right:56px;font-size:9px;vertical-align:middle}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Portfolio */
+.portfolio{background:var(--bg)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px}
+.filter-btn{
+  background:var(--card);color:var(--muted);border:1px solid var(--line);
+  border-radius:40px;padding:10px 20px;cursor:pointer;font-size:14px;transition:.25s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#031a10;border-color:var(--accent);font-weight:700}
+
+.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.video-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  cursor:pointer;transition:.35s;
+}
+.video-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.video-card.hidden{display:none}
+.thumb{position:relative;aspect-ratio:16/10;background:#0b0d0f;overflow:hidden}
+.thumb video{width:100%;height:100%;object-fit:cover;transition:.6s}
+.video-card:hover .thumb video{transform:scale(1.06)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6))}
+.play{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;transition:.3s;
+}
+.play svg{width:20px;height:20px;fill:#fff;margin-left:3px}
+.video-card:hover .play{background:var(--accent);transform:translate(-50%,-50%) scale(1.1)}
+.video-card:hover .play svg{fill:#031a10}
+.video-info{padding:22px}
+.video-tag{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.video-info h3{margin:8px 0 8px;font-size:20px;letter-spacing:-.01em}
+.video-info p{color:var(--muted);font-size:14px}
+.video-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.about-text .btn{margin-top:14px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.skill{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:14px;transition:.3s}
+.skill:hover{border-color:var(--accent)}
+.skill strong{display:block;margin-bottom:4px}
+.skill span{color:var(--muted);font-size:13px}
+
+/* Services */
+.services{background:var(--bg-2);border-block:1px solid var(--line)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{background:var(--card);padding:34px;border-radius:var(--radius);border:1px solid var(--line);transition:.3s}
+.service:hover{border-color:var(--accent);transform:translateY(-5px)}
+.service-icon{
+  width:50px;height:50px;border-radius:12px;background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px;
+}
+.service h3{margin-bottom:10px;font-size:20px}
+.service p{color:var(--muted);font-size:14.5px}
+.service ul{list-style:none;margin-top:16px}
+.service li{font-size:13.5px;color:var(--muted);padding:5px 0 5px 22px;position:relative}
+.service li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* Process */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);position:relative;counter-increment:step}
+.step::before{
+  content:"0" counter(step);display:block;font-size:34px;font-weight:800;color:var(--accent);
+  margin-bottom:14px;letter-spacing:-.02em;
+}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px}
+
+/* Contact */
+.contact{
+  text-align:center;padding:130px 0;border-top:1px solid var(--line);
+  background:radial-gradient(circle at 50% 100%,rgba(0,229,138,.12),transparent 55%);
+}
+.contact h2{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin-bottom:20px}
+.contact p{color:var(--muted);margin:0 auto 32px;max-width:520px}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact-chat{margin-top:14px}
+.contact-email{display:block;margin-top:22px;color:var(--muted);font-size:14px}
+.contact-email a{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:#59616a;font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:2000;display:none;align-items:center;justify-content:center;padding:25px}
+.modal.show{display:flex}
+.modal-content{width:100%;max-width:1000px;position:relative}
+.modal video{width:100%;max-height:78vh;display:block;background:#000;border-radius:12px}
+.modal-title{margin-top:14px;color:var(--muted);font-size:14px}
+.close-modal{position:absolute;top:-46px;right:0;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+.close-modal:hover{color:var(--accent)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .tools-track,.dot{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* Responsive */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .reel{margin:0;max-width:300px}
+  .video-grid,.services-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+}
+@media (max-width:680px){
+  .section{padding:74px 0}
+  .menu-toggle{display:block}
+  .nav-links{
+    position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;
+    background:rgba(8,9,10,.97);border-bottom:1px solid var(--line);display:none;padding:10px 0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%;text-align:center}
+  .nav-links a{display:block;padding:16px}
+  .nav-cta{border:0;border-radius:0}
+  .video-grid,.services-grid,.process-grid,.skills{grid-template-columns:1fr}
+  .hero-meta{gap:22px}
+  .footer-inner{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="logo">Mark Ivan<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span> Available for new projects</div>
+      <h1>Edits that<br>hold attention.<br><span>Ads that convert.</span></h1>
+      <p class="lead">
+        I'm Mark Ivan, a video editor and AI video creator. I cut UGC ads, Meta direct-response creatives,
+        talking-head content and educational shorts, built around strong hooks and viewer retention.
+      </p>
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn btn-primary">View My Work →</a>
+        <a href="#contact" class="btn btn-ghost">Start a Project</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Short-form &amp; Ads</strong><span>Reels · TikTok · Shorts · Meta</span></div>
+        <div><strong>AI-Powered Workflow</strong><span>Faster turnaround, same quality</span></div>
+        <div><strong>Full-time Ready</strong><span>Flexible time zones</span></div>
+      </div>
+    </div>
+
+    <div class="reel" data-video="videos/Oxford.mp4" data-title="Featured — Direct Response UGC" role="button" tabindex="0" aria-label="Play featured video">
+      <video src="videos/Oxford.mp4#t=0.5" muted playsinline preload="metadata"></video>
+      <div class="reel-label"><span>Featured Edit</span><small>▶ Play</small></div>
+    </div>
+  </div>
+</header>
+
+<!-- TOOLS STRIP -->
+<div class="tools" aria-label="Tools I use">
+  <div class="tools-track">
+    <span>CapCut</span><span>Higgsfield</span><span>VEO3</span><span>Kling AI</span>
+    <span>Nanobanana Pro</span><span>Seedance 2.0</span><span>Sora</span><span>ElevenLabs</span>
+    <span>CapCut</span><span>Higgsfield</span><span>VEO3</span><span>Kling AI</span>
+    <span>Nanobanana Pro</span><span>Seedance 2.0</span><span>Sora</span><span>ElevenLabs</span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2 class="section-title">Selected <span class="accent">work</span></h2>
+      <p class="section-sub">A mix of formats and industries. Click any project to watch it in full.</p>
+    </div>
+
+    <div class="filters reveal" role="tablist">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="ugc">UGC Ads</button>
+      <button class="filter-btn" data-filter="talking">Talking Head</button>
+      <button class="filter-btn" data-filter="product">Product Ads</button>
+      <button class="filter-btn" data-filter="science">Educational</button>
+      <button class="filter-btn" data-filter="ai">AI-Powered</button>
+    </div>
+
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="section-title">More than just<br><span class="accent">cutting clips.</span></h2>
+      <p>I edit around the viewer: strong hooks in the first seconds, clean pacing, readable captions, relevant B-roll and sound design that supports the message.</p>
+      <p>My workflow blends traditional editing with AI tools, so I can deliver faster and produce visuals that would normally need a full production, without the result feeling artificial.</p>
+      <a href="#contact" class="btn btn-primary">Work With Me</a>
+    </div>
+
+    <div class="skills reveal">
+      <div class="skill"><strong>Short-Form</strong><span>Reels · TikTok · YouTube Shorts</span></div>
+      <div class="skill"><strong>Direct Response</strong><span>UGC · VSL · Meta Ads</span></div>
+      <div class="skill"><strong>AI Video</strong><span>AI UGC · AI Visuals · 3D-style</span></div>
+      <div class="skill"><strong>Post-Production</strong><span>CapCut · Motion · SFX · Voiceover</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Services</span>
+      <h2 class="section-title">What I <span class="accent">do</span></h2>
+      <p class="section-sub">Editing for creators, brands and agencies.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service reveal">
+        <div class="service-icon">🎬</div>
+        <h3>Short-Form Editing</h3>
+        <p>Scroll-stopping Reels, TikToks and Shorts.</p>
+        <ul><li>Hooks &amp; pacing</li><li>Dynamic captions</li><li>B-roll &amp; sound design</li></ul>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon">📈</div>
+        <h3>UGC &amp; Meta Ads</h3>
+        <p>Direct-response creatives built for performance.</p>
+        <ul><li>Hook &amp; angle variations</li><li>Benefit-driven structure</li><li>Ad-ready formats</li></ul>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon">🤖</div>
+        <h3>AI Video Creation</h3>
+        <p>AI-generated footage blended into real edits.</p>
+        <ul><li>AI UGC &amp; product visuals</li><li>Creative &amp; 3D-style scenes</li><li>AI voiceovers</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">Workflow</span>
+      <h2 class="section-title">How we'll <span class="accent">work together</span></h2>
+      <p class="section-sub">A simple, clear process from brief to final delivery.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="step reveal"><h3>Brief</h3><p>You share the goal, audience, references and raw footage.</p></div>
+      <div class="step reveal"><h3>Edit</h3><p>I build the first cut with hook, pacing, captions and sound.</p></div>
+      <div class="step reveal"><h3>Revise</h3><p>You give feedback and I refine until it's right.</p></div>
+      <div class="step reveal"><h3>Deliver</h3><p>Final files exported in the formats and sizes you need.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container reveal">
+    <span class="eyebrow">Contact</span>
+    <h2>Have a video<br><span class="accent">in mind?</span></h2>
+    <p>Let's turn your idea into content people actually watch. Send me a message and I'll get back to you.</p>
+    <div class="contact-actions">
+      <a id="gmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=markivansoleta74@gmail.com&su=Video%20Editing%20Project" target="_blank" rel="noopener" class="btn btn-primary">Email Me →</a>
+      <button type="button" id="copyEmail" class="btn btn-ghost">Copy Email</button>
+    </div>
+    <div class="contact-actions contact-chat">
+      <a href="https://wa.me/639171567584?text=Hi%20Mark%2C%20I%27d%20like%20to%20discuss%20a%20video%20project." target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
+      <a href="viber://chat?number=%2B639171567584" class="btn btn-ghost">Viber</a>
+    </div>
+    <span class="contact-email">Viber / WhatsApp: <a href="tel:+639171567584">+63 917 156 7584</a></span>
+    <span class="contact-email">or write to <a href="mailto:markivansoleta74@gmail.com?subject=Video%20Editing%20Project">markivansoleta74@gmail.com</a></span>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>© <span id="year"></span> Mark Ivan. All rights reserved.</div>
+    <div>Video Editor · AI Video Creator</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="modal-content">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <video id="modalVideo" controls playsinline></video>
+    <div class="modal-title" id="modalTitle"></div>
+  </div>
+</div>
+
+<script>
+/* Portfolio data */
+const LABELS = {ugc:"UGC Ads",talking:"Talking Head",product:"Product Ads",science:"Educational",ai:"AI-Powered"};
+const PROJECTS = [
+  {file:"Avantra.mp4",           title:"Avantra",           cats:["ugc","talking","product"]},
+  {file:"Fat_Burner.mp4",        title:"Fat Burner",        cats:["ugc","talking","product","ai"]},
+  {file:"Jewelry.mp4",           title:"Jewelry",           cats:["ugc","talking","product","ai"]},
+  {file:"Litterpad.mp4",         title:"Litterpad",         cats:["ugc","talking","product"]},
+  {file:"Meta_ads.mp4",          title:"Meta Ads",          cats:["ugc","talking","product","ai"]},
+  {file:"Oxford.mp4",            title:"Oxford",            cats:["ugc","talking","product","science","ai"]},
+  {file:"Trial.mp4",             title:"Trial Edit",        cats:["ugc","talking","product"]},
+  {file:"Valiomed Cavalier.mp4", title:"Valiomed Cavalier", cats:["ugc","talking","product","science","ai"]},
+  {file:"Wrestlers.mp4",         title:"Wrestlers",         cats:["ugc","talking","product","science"]}
+];
+const grid = document.getElementById("videoGrid");
+grid.innerHTML = PROJECTS.map(p => {
+  const src = "videos/" + encodeURIComponent(p.file);
+  const chips = p.cats.map(c => `<span class="chip">${LABELS[c]}</span>`).join("");
+  return `
+  <article class="video-card reveal" data-category="${p.cats.join(" ")}" data-video="${src}" data-title="${p.title}" tabindex="0">
+    <div class="thumb">
+      <video src="${src}#t=0.5" muted playsinline preload="metadata"></video>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+    <div class="video-info">
+      <div class="video-tag">Short-Form${p.cats.includes("ai") ? " · AI-Powered" : ""}</div>
+      <h3>${p.title}</h3>
+      <div class="video-meta">${chips}</div>
+    </div>
+  </article>`;
+}).join("");
+
+/* Copy email */
+const copyBtn = document.getElementById("copyEmail");
+copyBtn.addEventListener("click", async () => {
+  const email = "markivansoleta74@gmail.com";
+  try { await navigator.clipboard.writeText(email); }
+  catch (e) {
+    const t = document.createElement("textarea");
+    t.value = email; document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    t.remove();
+  }
+  copyBtn.textContent = "Copied ✓";
+  setTimeout(() => copyBtn.textContent = "Copy Email", 2000);
+});
+
+/* Year */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Mobile menu */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+  const open = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", open);
+});
+navLinks.querySelectorAll("a").forEach(a =>
+  a.addEventListener("click", () => navLinks.classList.remove("open"))
+);
+
+/* Filters */
+const filterButtons = document.querySelectorAll(".filter-btn");
+const videoCards = document.querySelectorAll(".video-card");
+filterButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const f = btn.dataset.filter;
+    videoCards.forEach(card => {
+      card.classList.toggle("hidden", !(f === "all" || card.dataset.category.split(" ").includes(f)));
+    });
+  });
+});
+
+/* Hover preview on cards */
+videoCards.forEach(card => {
+  const v = card.querySelector(".thumb video");
+  card.addEventListener("mouseenter", () => { v.play().catch(()=>{}); });
+  card.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0.5; });
+});
+
+/* Modal */
+const modal = document.getElementById("videoModal");
+const modalVideo = document.getElementById("modalVideo");
+const modalTitle = document.getElementById("modalTitle");
+let lastFocus = null;
+
+function openVideo(src, title, trigger){
+  lastFocus = trigger;
+  modalVideo.src = src;
+  modalTitle.textContent = title || "";
+  modal.classList.add("show");
+  document.body.style.overflow = "hidden";
+  modalVideo.play().catch(()=>{});
+  document.getElementById("closeModal").focus();
+}
+function closeVideo(){
+  modal.classList.remove("show");
+  modalVideo.pause();
+  modalVideo.removeAttribute("src");
+  modalVideo.load();
+  document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
+}
+
+document.querySelectorAll("[data-video]").forEach(el => {
+  const open = () => openVideo(el.dataset.video, el.dataset.title, el);
+  el.addEventListener("click", open);
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+  });
+});
+document.getElementById("closeModal").addEventListener("click", closeVideo);
+modal.addEventListener("click", e => { if (e.target === modal) closeVideo(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeVideo(); });
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
